@@ -682,6 +682,52 @@ img{
    font-weight: bold;
 }
 
+.about-certifications {
+   margin-top: 2rem;
+   padding: 1.5rem;
+   background-color: white;
+   border: 1px solid var(--gold);
+   border-radius: 1rem;
+   box-shadow: 0 3px 12px rgb(17 28 165 / 10%);
+}
+
+.about-certifications h3 {
+   margin: 0.35rem 0 1rem;
+   color: var(--blue);
+   font-size: 1.45em;
+}
+
+.certification-list {
+   display: grid;
+   grid-template-columns: repeat(2, minmax(0, 1fr));
+   gap: 1rem;
+}
+
+.certification-list a {
+   display: block;
+   padding: 1rem;
+   color: var(--blue);
+   background-color: var(--pale-gold);
+   border-left: 4px solid var(--gold);
+   border-radius: 0.35rem;
+   font-weight: bold;
+   text-decoration: none;
+}
+
+.certification-list a:hover,
+.certification-list a:focus {
+   background-color: var(--gold);
+}
+
+.certification-list span {
+   display: block;
+   margin-bottom: 0.35rem;
+   color: var(--blue);
+   font-size: 0.85em;
+   letter-spacing: 0.08em;
+   text-transform: uppercase;
+}
+
 @media (max-width: 640px) {
    .about-page {
       padding: 1rem;
@@ -703,6 +749,10 @@ img{
 
    .about-intro {
       text-align: center;
+   }
+
+   .certification-list {
+      grid-template-columns: 1fr;
    }
 }
 
