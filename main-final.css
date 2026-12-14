@@ -20,6 +20,19 @@ header{
    background-color: var(--blue);
    padding: 20px;
    text-align: center;
+   display: flex;
+   justify-content: center;
+   align-items: center;
+   gap: 0.75rem;
+}
+
+.site-logo {
+   flex: 0 0 auto;
+   width: 72px;
+   height: 72px;
+   object-fit: cover;
+   border: 2px solid var(--gold);
+   border-radius: 50%;
 }
 
 header h1{
@@ -183,13 +196,14 @@ nav a:hover,
    line-height: 1.65;
 }
 
-.home-values {
+.home-services {
    display: grid;
-   grid-template-columns: repeat(3, minmax(0, 1fr));
+   grid-template-columns: repeat(6, minmax(0, 1fr));
    gap: 1.25rem;
 }
 
-.home-values article {
+.home-services article {
+   grid-column: span 2;
    padding: 1.5rem;
    background-color: white;
    border: 1px solid var(--gold);
@@ -197,19 +211,27 @@ nav a:hover,
    box-shadow: 0 3px 12px rgb(17 28 165 / 10%);
 }
 
-.home-values article > span {
+.home-services article:nth-child(4) {
+   grid-column: 2 / span 2;
+}
+
+.home-services article:nth-child(5) {
+   grid-column: 4 / span 2;
+}
+
+.home-services article > span {
    color: var(--gold);
    font-size: 1.5em;
    font-weight: bold;
 }
 
-.home-values h3 {
+.home-services h3 {
    margin: 0.35rem 0 0.75rem;
    color: var(--blue);
    font-size: 1.35em;
 }
 
-.home-values p {
+.home-services p {
    line-height: 1.55;
 }
 
@@ -264,6 +286,15 @@ nav a:hover,
 }
 
 @media (max-width: 640px) {
+   header {
+      padding: 1rem;
+   }
+
+   .site-logo {
+      width: 56px;
+      height: 56px;
+   }
+
    .home-page {
       padding: 1rem;
    }
@@ -283,8 +314,14 @@ nav a:hover,
       margin: 0 auto;
    }
 
-   .home-values {
+   .home-services {
       grid-template-columns: 1fr;
+   }
+
+   .home-services article,
+   .home-services article:nth-child(4),
+   .home-services article:nth-child(5) {
+      grid-column: auto;
    }
 
    .home-hero-actions {
